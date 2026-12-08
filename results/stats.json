@@ -1,0 +1,364 @@
+{
+  "bootstrap": {
+    "light_cnn": {
+      "n_valid": 1998,
+      "n_degenerate": 2,
+      "B": 2000,
+      "seed": 4243,
+      "n_speakers": 100,
+      "auc_ci95": {
+        "S0": [
+          0.5315753425496074,
+          0.8352914579293256
+        ],
+        "S1": [
+          0.5244342376373626,
+          0.813908449317227
+        ],
+        "S2": [
+          0.554623965104204,
+          0.8162056024332811
+        ],
+        "S3": [
+          0.552533248001998,
+          0.8278563535618858
+        ],
+        "S4": [
+          0.5199955047693535,
+          0.8221447727000182
+        ],
+        "S5": [
+          0.5498252615440116,
+          0.8404629648050297
+        ],
+        "S6a": [
+          0.42382939728921876,
+          0.6753555871212121
+        ],
+        "S6b": [
+          0.3720755633255633,
+          0.693343097874348
+        ]
+      },
+      "auc_point": {
+        "S0": 0.6884409340659341,
+        "S1": 0.6697046703296703,
+        "S2": 0.6877255036630037,
+        "S3": 0.6903170787545787,
+        "S4": 0.6747573260073261,
+        "S5": 0.7017742673992674,
+        "S6a": 0.5515922619047618,
+        "S6b": 0.5299931318681319
+      }
+    },
+    "cdil_cnn": {
+      "n_valid": 1998,
+      "n_degenerate": 2,
+      "B": 2000,
+      "seed": 4243,
+      "n_speakers": 100,
+      "auc_ci95": {
+        "S0": [
+          0.5417237580128205,
+          0.817661488251332
+        ],
+        "S1": [
+          0.5844014631202131,
+          0.8661527534965036
+        ],
+        "S2": [
+          0.5373099374824636,
+          0.8092739898989899
+        ],
+        "S3": [
+          0.5450689061682366,
+          0.8051105665168165
+        ],
+        "S4": [
+          0.578828125,
+          0.836814661033411
+        ],
+        "S5": [
+          0.5360586795682949,
+          0.8359762510652725
+        ],
+        "S6a": [
+          0.34511524204817434,
+          0.6726693835678211
+        ],
+        "S6b": [
+          0.39273436696709724,
+          0.7099160691738817
+        ]
+      },
+      "auc_point": {
+        "S0": 0.682621336996337,
+        "S1": 0.7285725732600732,
+        "S2": 0.6795615842490843,
+        "S3": 0.6797184065934065,
+        "S4": 0.7135199175824176,
+        "S5": 0.6927518315018315,
+        "S6a": 0.5027541208791209,
+        "S6b": 0.5536137820512821
+      }
+    },
+    "logreg_stats": {
+      "n_valid": 1998,
+      "n_degenerate": 2,
+      "B": 2000,
+      "seed": 4243,
+      "n_speakers": 100,
+      "auc_ci95": {
+        "S0": [
+          0.5630975560897437,
+          0.838339623917749
+        ],
+        "S1": [
+          0.5458609740497076,
+          0.8232318722943722
+        ],
+        "S2": [
+          0.4951784015616737,
+          0.7859922456016206
+        ],
+        "S3": [
+          0.5119870713436889,
+          0.8034111391413075
+        ],
+        "S4": [
+          0.47455269607843137,
+          0.7725483462615815
+        ],
+        "S5": [
+          0.525940943346371,
+          0.8103296266007733
+        ],
+        "S6a": [
+          0.3629630933812919,
+          0.655346172924298
+        ],
+        "S6b": [
+          0.3282974368897356,
+          0.6041688063333387
+        ]
+      },
+      "auc_point": {
+        "S0": 0.7081433150183151,
+        "S1": 0.6936790293040292,
+        "S2": 0.6494322344322344,
+        "S3": 0.6693418040293042,
+        "S4": 0.6358001373626374,
+        "S5": 0.6728067765567766,
+        "S6a": 0.5080528846153847,
+        "S6b": 0.4639663461538462
+      }
+    }
+  },
+  "contrasts": {
+    "light_cnn": {
+      "S4-S1": {
+        "contrast": "S4 − S1",
+        "delta_auc": 0.005052655677655782,
+        "ci95": [
+          -0.10171034615636884,
+          0.10629354673104668
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "PRIMAIRE"
+      },
+      "S4-S0": {
+        "contrast": "S4 − S0",
+        "delta_auc": -0.013683608058608021,
+        "ci95": [
+          -0.1036977662883202,
+          0.08417098815536318
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S4-S2": {
+        "contrast": "S4 − S2",
+        "delta_auc": -0.012968177655677593,
+        "ci95": [
+          -0.1044458574850058,
+          0.07717441642303775
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S4-S3": {
+        "contrast": "S4 − S3",
+        "delta_auc": -0.015559752747252631,
+        "ci95": [
+          -0.09385750585199103,
+          0.055052089069246
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S5-S1": {
+        "contrast": "S5 − S1",
+        "delta_auc": 0.03206959706959711,
+        "ci95": [
+          -0.05876749385585442,
+          0.12095803155178164
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      }
+    },
+    "cdil_cnn": {
+      "S4-S1": {
+        "contrast": "S4 − S1",
+        "delta_auc": -0.015052655677655569,
+        "ci95": [
+          -0.12575704038286278,
+          0.09383976886209035
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S4-S0": {
+        "contrast": "S4 − S0",
+        "delta_auc": 0.030898580586080637,
+        "ci95": [
+          -0.06089578408889302,
+          0.1259319908033142
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S4-S2": {
+        "contrast": "S4 − S2",
+        "delta_auc": 0.03395833333333331,
+        "ci95": [
+          -0.05848961554318682,
+          0.13002230362838915
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S4-S3": {
+        "contrast": "S4 − S3",
+        "delta_auc": 0.033801510989011074,
+        "ci95": [
+          -0.057211853491396625,
+          0.1314586064976688
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S5-S1": {
+        "contrast": "S5 − S1",
+        "delta_auc": -0.03582074175824168,
+        "ci95": [
+          -0.1128628472222221,
+          0.03650999582525327
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      }
+    },
+    "logreg_stats": {
+      "S4-S1": {
+        "contrast": "S4 − S1",
+        "delta_auc": -0.05787889194139184,
+        "ci95": [
+          -0.18464578173562549,
+          0.06297403117715619
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S4-S0": {
+        "contrast": "S4 − S0",
+        "delta_auc": -0.07234317765567766,
+        "ci95": [
+          -0.16189239579864584,
+          0.003805959665334588
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S4-S2": {
+        "contrast": "S4 − S2",
+        "delta_auc": -0.013632097069597005,
+        "ci95": [
+          -0.0841728410478411,
+          0.041866766913641884
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S4-S3": {
+        "contrast": "S4 − S3",
+        "delta_auc": -0.0335416666666668,
+        "ci95": [
+          -0.10413646861716727,
+          0.026750460600907095
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      },
+      "S5-S1": {
+        "contrast": "S5 − S1",
+        "delta_auc": -0.020872252747252684,
+        "ci95": [
+          -0.08294798951048957,
+          0.04051196664198904
+        ],
+        "verdict": "aucun gain détecté",
+        "n_valid": 1998,
+        "n_degenerate": 2,
+        "role": "secondaire (exploratoire, sans correction)"
+      }
+    }
+  },
+  "sensitivity_no_looped": {
+    "contrast": "S4 − S1",
+    "delta_auc": -0.01587225274725257,
+    "ci95": [
+      -0.11280782199243337,
+      0.07776352553696313
+    ],
+    "verdict": "aucun gain détecté",
+    "n_valid": 1998,
+    "n_degenerate": 2
+  },
+  "context": {
+    "acoustic": 0.6936492673992675,
+    "floor_duration": 0.6060737179487179,
+    "floor_level": 0.6167376373626374
+  },
+  "shortcut_flags": {
+    "logreg_stats": "AUC(S4) = 0.636 inférieure ou voisine (< +0.05) du plancher « niveau seul » (0.617) : possible raccourci"
+  }
+}

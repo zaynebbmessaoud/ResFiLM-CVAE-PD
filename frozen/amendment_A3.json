@@ -1,0 +1,56 @@
+{
+  "id": "A3",
+  "date": "2026-11-04",
+  "posterior_to": "résultats de l'étape B, graine 42 (amendA2/decision_B_cyc.json : tpool, l1)",
+  "prior_to": "entraînement des graines 43 et 44 (étape C)",
+  "rule": "Amendement A3, postérieur aux résultats de l'étape B (graine 42 : tpool, perte l1) et antérieur aux graines 43 et 44. Étape C : tête tpool, perte l1, graines 42 (reprise de B), 43, 44 ; modes interp et prior ; statut A1 et nc* lus dans audit_null_<run>.json. (1) Contrôles stricts sur chacune des 3 graines : aucun NaN, plancher sigma_min <= 5 %, AU >= 10 ; sinon arrêt sans gel. (2) Un mode est éligible si son statut est ok pour au moins 2 graines sur 3 ET si la moyenne de nc* sur les graines où nc* est défini (ok ou rejeté) est <= 0,15 ; non_apparié et non_informatif comptent comme non ok et sont exclus de la moyenne ; moins de 2 valeurs définies : non éligible. (3) Deux modes éligibles : moyenne de nc* la plus basse (égalité : prior) ; un seul : celui-là ; aucun : arrêt, aucune configuration gelée, aucun contournement. (4) E* = médiane des trois fins de cycle retenues (dans {38, 75, 112, 149}). (5) Rapportés sans effet : min, moyenne, max de nc* par mode, dispersion de E*. Seuils de A1 et A2 inchangés.",
+  "params": {
+    "min_ok_seeds": 2,
+    "n_seeds": 3,
+    "max_mean_nc_star": 0.15,
+    "min_defined": 2,
+    "defined_status": [
+      "ok",
+      "rejeté"
+    ],
+    "tie_break": "prior",
+    "plateau_ends": [
+      38,
+      75,
+      112,
+      149
+    ]
+  },
+  "config_C": {
+    "arch": "tpool",
+    "loss": "l1",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "modes": [
+      "interp",
+      "prior"
+    ]
+  },
+  "reports": "r, diversity_ratio (par mode), MSE, PSNR, SSIM (reconstruction par mu, validation), KL, AU, cycle et époque retenus, temps ; fonctions existantes (train.validate, audit_run, A1)",
+  "figures": {
+    "seed": 4243,
+    "runs": [
+      "tpool_legacy_s42",
+      "tpool_l1_s42",
+      "tpool_sigma_ms_s42"
+    ],
+    "nn_run": "tpool_l1_s42",
+    "n_per_group": 4,
+    "n_nn": 6,
+    "data": "validation et entraînement du split 42, jamais le test"
+  },
+  "training_configs": "inchangées (amendements A1 et A2 dans le config_hash des runs) : A3 ne modifie pas l'entraînement, seulement la décision C et les rapports",
+  "amendment_A1_sha256": "a67f0c30066da705afbd2d79d967d314359ca50a8e410bb327b5ef0799b2845c",
+  "amendment_A2_sha256": "64b9c784184cda0bc8e5bcab65ce60e4dbeadac9746aaa73d50b18df3d41f51b",
+  "preprocess_full_hash": "f79b486278f9f0e3c3085bf9677c26adf062f2fb675e453a66ace3b8b1dc8cf7",
+  "decision_B_cyc_sha256": "e34f26072498b424c9a6b86ab6cbf4bf3ea5b1064d7cf278ba99af0e9184f2df",
+  "sha256": "f3e0896ce8040e5127faf595632e19696b91b591c6374c99db76b3e520267376"
+}

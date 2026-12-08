@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-02",
+  "calibration_split": 42,
+  "ssim_ms": "removed",
+  "conf": "removed",
+  "conf_scope": ["recon", "util"],
+  "w_recon": {"psnr": 0.4444, "ssim": 0.5556},
+  "w_util": {"lpips": 0.5, "real_nn": 0.5},
+  "eps": 0.10,
+  "justification": {
+    "ssim_ms": "Rapport du split 42, §2 : ρ(SSIM, SSIM_ms) = 0,934 (classe 0) et 0,948 (classe 1) > 0,9 (règle prévue à l'avance).",
+    "conf": "Rapport du split 42, §1 : précision équilibrée hors-pli 0,582, IC95 bootstrap locuteur [0,494 ; 0,673], SELECTOR_VALID = False. Même sélecteur dans les deux critères : retiré des deux.",
+    "eps": "Rapport du split 42, §6 : 5e percentile de la distance cosinus au plus proche voisin du pool = 0,1005 (classe 0) et 0,1036 (classe 1) ; arrondi à 0,10, identique pour les deux classes et tous les splits.",
+    "test_data": "Aucune de ces décisions n'utilise le §5 (FD et confiance mesurées contre le test)."
+  }
+}

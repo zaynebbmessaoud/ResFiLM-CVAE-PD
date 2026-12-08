@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "margin": 0.07142857142857151,
+  "floor_max": 0.6096491228070176,
+  "auc": {
+    "logreg_stats": 0.7550125313283208,
+    "floor_level": 0.5476190476190476,
+    "floor_duration": 0.6096491228070176,
+    "acoustic": 0.699874686716792,
+    "light_cnn": 0.6810776942355891,
+    "cdil_cnn": 0.6290726817042606
+  },
+  "rule": {
+    "min_margin_auc": 0.05,
+    "cv_folds": 5,
+    "primary": "light_cnn",
+    "floors": [
+      "floor_duration",
+      "floor_level"
+    ]
+  }
+}

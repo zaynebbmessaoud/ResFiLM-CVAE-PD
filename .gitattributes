@@ -1,0 +1,2 @@
+# Keep bytes unchanged: the SHA-256 checks depend on them
+* -text

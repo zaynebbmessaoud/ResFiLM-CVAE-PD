@@ -1,0 +1,73 @@
+{
+  "id": "A2",
+  "date": "2026-11-04",
+  "protocol": "cycle_end_v1",
+  "posterior_to": "étape A et amendement A1 (decision_A_amended.json : tpool retenu)",
+  "rule": "Amendement A2, postérieur aux résultats de l'étape A et de l'amendement A1. (1) Le critère A1 est obligatoire dans les étapes B et C : audit_null_<run>.json calculé après chaque entraînement sur le point de contrôle retenu, avec les paramètres de amendment_A1.json ; la décision refuse de s'exécuter si un audit manque ou si son ckpt_sha256 ne correspond pas ; near_copy_rate <= 0,15 n'est plus utilisé (rapporté en nc_orig). (2) Protocole cycle_end_v1 : 150 époques sans arrêt par époque, calendrier de beta inchangé ; un candidat par cycle (plateau beta = beta_max, au moins 3 époques, sinon les 3 dernières du cycle) ; score = moyenne de val_nelbo sur le plateau ; poids de la dernière époque du plateau ; choix du score minimal strict ; E* = médiane des fins de plateau retenues sur 3 graines ; entraînement final sur le même calendrier arrêté à E*. Plan : tête tpool ; B : legacy, l1, sigma, sigma_ms, sigma_ms_fb (graine 42), legacy ré-entraîné ; arrêt si legacy n'est pas éligible ; C : graines 42 (reprise de B), 43, 44 ; modes interp et prior. Seuils inchangés : AU >= 10, aucun NaN, plancher sigma_min <= 5 %, A1 (0,15 ; 0,85 ; 30), parcimonie 1 %.",
+  "schedule": {
+    "max_epochs": 150,
+    "cycles": 4,
+    "ramp": 0.9,
+    "min_plateau": 3
+  },
+  "plateaus": {
+    "1": [
+      35,
+      36,
+      37,
+      38
+    ],
+    "2": [
+      72,
+      73,
+      74,
+      75
+    ],
+    "3": [
+      110,
+      111,
+      112
+    ],
+    "4": [
+      147,
+      148,
+      149
+    ]
+  },
+  "score": "moyenne de val_nelbo (sigma_c = 0,05, reconstruction par mu, KL vraie) sur le plateau",
+  "checkpoint": "poids de la dernière époque du plateau",
+  "selection": "score minimal strict",
+  "plan": {
+    "head": "tpool",
+    "B": {
+      "losses": [
+        "legacy",
+        "l1",
+        "sigma",
+        "sigma_ms",
+        "sigma_ms_fb"
+      ],
+      "seed": 42
+    },
+    "C": {
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "modes": [
+      "interp",
+      "prior"
+    ]
+  },
+  "eligibility_unchanged": {
+    "min_au": 10,
+    "max_near_copy": 0.15,
+    "max_floor_frac": 0.05,
+    "tie_rel": 0.01
+  },
+  "amendment_A1_sha256": "a67f0c30066da705afbd2d79d967d314359ca50a8e410bb327b5ef0799b2845c",
+  "preprocess_full_hash": "f79b486278f9f0e3c3085bf9677c26adf062f2fb675e453a66ace3b8b1dc8cf7",
+  "sha256": "64b9c784184cda0bc8e5bcab65ce60e4dbeadac9746aaa73d50b18df3d41f51b"
+}

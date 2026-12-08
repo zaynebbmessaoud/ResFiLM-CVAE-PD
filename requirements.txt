@@ -1,0 +1,13 @@
+numpy
+scipy
+pandas
+scikit-learn
+torch
+torchvision
+lpips
+librosa
+soundfile
+praat-parselmouth
+matplotlib
+joblib
+pytest

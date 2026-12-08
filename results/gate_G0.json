@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "n_ok": 4,
+  "statuses": {
+    "0": "ok",
+    "1": "ok",
+    "2": "ok",
+    "3": "ok"
+  },
+  "nc_star": {
+    "0": 0.064,
+    "1": 0.008,
+    "2": 0.013,
+    "3": 0.001
+  },
+  "mean_nc_star_defined": 0.021500000000000002,
+  "rule": {
+    "min_ok_splits": 3,
+    "n_splits": 4,
+    "max_mean_nc_star": 0.15
+  },
+  "interp": {
+    "0": "rejeté",
+    "1": "rejeté",
+    "2": "rejeté",
+    "3": "rejeté"
+  }
+}

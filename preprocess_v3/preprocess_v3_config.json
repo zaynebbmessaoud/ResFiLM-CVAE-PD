@@ -1,0 +1,117 @@
+{
+  "description": "Prétraitement v3 WAV -> mel (voyelle /a/, PC-GITA). Fichier gelé : ne pas éditer à la main.",
+  "params": {
+    "version": "v3",
+    "classes": {
+      "A_control": 0,
+      "A_path": 1
+    },
+    "speaker_id_rule": "stem.lower()[:-2]",
+    "read": {
+      "backend": "soundfile",
+      "dtype": "float64",
+      "mono": "mean_channels",
+      "sr": "native"
+    },
+    "remove_dc": true,
+    "target_sr": 16000,
+    "resample": "scipy.signal.resample_poly(up/gcd, down/gcd)",
+    "highpass": {
+      "type": "butterworth",
+      "order": 4,
+      "cutoff_hz": 50.0,
+      "filter": "sosfiltfilt",
+      "applied_at_sr": 16000
+    },
+    "level": {
+      "method": "rms_whole_signal",
+      "target_dbfs": -26.0,
+      "clip": false
+    },
+    "stft": {
+      "n_fft": 1024,
+      "hop_length": 128,
+      "window": "hann",
+      "center": true,
+      "pad_mode": "constant"
+    },
+    "mel": {
+      "n_mels": 128,
+      "fmin": 0.0,
+      "fmax": 8000.0,
+      "power": 2.0,
+      "norm": "slaney",
+      "htk": false
+    },
+    "db": {
+      "formula": "10*log10(max(S, amin)/ref)",
+      "amin": 1e-10,
+      "ref": 1.0,
+      "top_db": null
+    },
+    "db_range": {
+      "percentiles": [
+        0.1,
+        99.9
+      ],
+      "calibration_split": 42,
+      "calibration_role": "train",
+      "scaling": "(dB-DB_MIN)/(DB_MAX-DB_MIN), clip [0,1]"
+    },
+    "window": {
+      "W": 128,
+      "margin_max_frames": 12,
+      "K_TRAIN": 5,
+      "K_TEST": 3,
+      "train_starts": "rng.integers(lo, hi+1, size=K)",
+      "test_starts": "round(linspace(lo, hi, K))"
+    },
+    "short": {
+      "method": "loop_signal_equal_power_crossfade",
+      "crossfade_ms": 40.0
+    },
+    "seed_rule": "np.random.default_rng([seed, zlib.crc32(recording_id.encode())])",
+    "split": {
+      "method": "GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=seed)",
+      "test_size": 0.2,
+      "groups": "speaker_id",
+      "order": "A_control then A_path, sorted names",
+      "seeds": [
+        42,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "manifest": {
+      "clipped_peak": 0.99,
+      "low_energy_db_below_median": 25.0
+    }
+  },
+  "spec_hash": "0a028a3333c37f9bbf54faff961b13e233079a7d6ef46ba64f54a37cf3032657",
+  "db_range": {
+    "DB_MIN": -72.13013819122314,
+    "DB_MAX": 10.50195512294771,
+    "percentiles": {
+      "0.1": -72.13013819122314,
+      "1.0": -64.3610619354248,
+      "50.0": -31.011754989624023,
+      "99.0": 5.290920138359086,
+      "99.9": 10.50195512294771
+    },
+    "calibration_split": 42,
+    "n_recordings": 240,
+    "n_values": 11686528,
+    "recordings_sha256": "947f7abb7028ac206275b6cdae132401130a82d884ca63bb80e6d2b86a4c568a"
+  },
+  "full_hash": "f79b486278f9f0e3c3085bf9677c26adf062f2fb675e453a66ace3b8b1dc8cf7",
+  "frozen": true,
+  "mel_filter_check": {
+    "n_mels": 128,
+    "n_fft_bins": 513,
+    "n_empty": 0,
+    "empty_indices": [],
+    "options_if_empty": []
+  }
+}

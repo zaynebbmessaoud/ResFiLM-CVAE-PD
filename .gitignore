@@ -1,0 +1,23 @@
+# PC-GITA recordings and anything derived from them: never publish
+*.wav
+*.zip
+*.npy
+*.npz
+*.pt
+*.joblib
+*manifest*.csv
+*splits_v3.json
+folds.json
+audio_wav/
+spectrogram_v3/
+generator_v3_out/*
+!generator_v3_out/generator_v3_config.json
+downstream_v3_out/
+downstream_v3_cv_out/
+ablation_arch_out/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/

@@ -1,0 +1,70 @@
+{
+  "id": "A1",
+  "date": "2026-11-04",
+  "posterior_to": "résultat de l'étape A (decision_A.json : winner None)",
+  "rule": "Amendement A1, postérieur au résultat de l'étape A (aucune configuration éligible). Remplace uniquement le critère near_copy_rate <= 0,15. Pour chaque mode m et chaque référence nulle k encore valide (N1 rec_val : reconstructions par mu des fenêtres de validation ; N2 interp_val : procédure interp avec ancres de validation), q5_k = 5e percentile de d_null_k et nc*_k(m) = P(d_gen(m) < q5_k), dans l'espace avg_pool2d(4), distance L2, même classe, mêmes fenêtres d'entraînement de référence. Référence valide si netteté(gen_m) / netteté(null_k) >= 0,85. Statut ok si au moins une référence valide et nc* = max sur les références valides <= 0,15 ; rejeté si nc* > 0,15 ; non_apparié si aucune référence valide ; non_informatif si aucune référence exploitable (N1 écartée si moins de 30 éléments par classe) ; fragile (s'ajoute à ok) si la borne haute de l'IC95 de nc* dépasse 0,15. Seul ok rend le mode éligible pour ce critère. Le reste de la règle de l'étape A est inchangé : AU >= 10, aucun NaN, plancher sigma_min <= 5 %, plus faible val_nelbo, parcimonie à 1 %, arrêt si aucun éligible.",
+  "params": {
+    "max_near_copy": 0.15,
+    "min_sharp_ratio": 0.85,
+    "min_null_per_class": 30,
+    "quantile": 5.0,
+    "bootstrap_B": 2000,
+    "seed": 4243,
+    "n_interp_null": 500,
+    "cross_check_max": 0.3
+  },
+  "eligibility_unchanged": {
+    "min_au": 10,
+    "max_near_copy": 0.15,
+    "max_floor_frac": 0.05,
+    "tie_rel": 0.01
+  },
+  "seeds": {
+    "generation_audit": "gen_seed(seed, mode, classe) de l'audit d'origine",
+    "N2": "4243 + classe",
+    "bootstrap": 4243
+  },
+  "original_check": {
+    "expected": {
+      "legacy_legacy_s42": {
+        "interp": [
+          0.856,
+          0.703
+        ],
+        "prior": [
+          0.733,
+          0.733
+        ]
+      },
+      "gap_legacy_s42": {
+        "interp": [
+          0.804,
+          0.709
+        ],
+        "prior": [
+          0.783,
+          0.717
+        ]
+      },
+      "tpool_legacy_s42": {
+        "interp": [
+          0.842,
+          0.69
+        ],
+        "prior": [
+          0.751,
+          0.715
+        ]
+      }
+    },
+    "median_d_val": 3.1618,
+    "tolerance": 0.005
+  },
+  "runs": [
+    "legacy_legacy_s42",
+    "gap_legacy_s42",
+    "tpool_legacy_s42"
+  ],
+  "preprocess_full_hash": "f79b486278f9f0e3c3085bf9677c26adf062f2fb675e453a66ace3b8b1dc8cf7",
+  "sha256": "a67f0c30066da705afbd2d79d967d314359ca50a8e410bb327b5ef0799b2845c"
+}

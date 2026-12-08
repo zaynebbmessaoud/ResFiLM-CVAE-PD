@@ -1,0 +1,172 @@
+{
+  "description": "Générateur v3 gelé (étape C, split 42). Ne pas éditer à la main.",
+  "arch": "tpool",
+  "loss": "l1",
+  "mode": "prior",
+  "E_star": 112,
+  "params": {
+    "version": "gen_v3",
+    "data": {
+      "split_seed_calibration": 42,
+      "exclude_looped": true,
+      "val": {
+        "method": "GroupShuffleSplit(n_splits=1, test_size=0.125, random_state=4242)",
+        "test_size": 0.125,
+        "random_state": 4242,
+        "groups": "speaker_id",
+        "K_val": 3,
+        "val_starts": "round(linspace(lo, hi, K))"
+      }
+    },
+    "model": {
+      "img_h": 128,
+      "img_w": 128,
+      "num_classes": 2,
+      "cond_dim": 64,
+      "latent_dim": 64,
+      "enc_channels": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "dropout": 0.1,
+      "legacy_hidden": 512,
+      "head_hidden": 256,
+      "tpool_channels": 64,
+      "tpool_std_eps": 1e-05,
+      "compact_dec_start": [
+        128,
+        8,
+        8
+      ],
+      "compact_dec_channels": [
+        128,
+        128,
+        64,
+        32,
+        16
+      ],
+      "param_budget_non_legacy": 6000000
+    },
+    "train": {
+      "optimizer": "AdamW",
+      "lr": 0.0005,
+      "weight_decay": 0.0001,
+      "clip_grad_norm": 5.0,
+      "batch_size": 32,
+      "max_epochs": 150,
+      "early_stop_start": 30,
+      "patience": 20,
+      "kl_cycles": 4,
+      "kl_ramp_ratio": 0.9,
+      "checkpoint_every": 5
+    },
+    "loss": {
+      "legacy_beta_max": 0.0005,
+      "grad_weight": 1.0,
+      "sigma_beta_max": 1.0,
+      "sigma_min": 0.005,
+      "floor_alert": 0.05,
+      "view_weights": {
+        "pix": 1.0,
+        "grad": 0.5,
+        "pool2": 0.5,
+        "pool4": 0.5
+      },
+      "free_bits_lambda": 0.1,
+      "sigma_c": 0.05,
+      "au_threshold": 0.01
+    },
+    "generation": {
+      "interp_lambda": [
+        0.25,
+        0.75
+      ],
+      "interp_noise": 0.15,
+      "post_threshold": null
+    },
+    "audit": {
+      "pool": 4,
+      "n_per_class": 500,
+      "near_copy_quantile": 5.0,
+      "bootstrap_B": 2000,
+      "bootstrap_seed": 0,
+      "n_diversity": 500
+    },
+    "eligibility": {
+      "min_au": 10,
+      "max_near_copy": 0.15,
+      "max_floor_frac": 0.05,
+      "tie_rel": 0.01
+    },
+    "plan": {
+      "A": {
+        "loss": "legacy",
+        "archs": [
+          "legacy",
+          "gap",
+          "tpool"
+        ],
+        "seed": 42
+      },
+      "B": {
+        "losses": [
+          "l1",
+          "sigma",
+          "sigma_ms",
+          "sigma_ms_fb"
+        ],
+        "seed": 42
+      },
+      "C": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "modes": [
+          "interp",
+          "prior"
+        ]
+      },
+      "final_splits": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "preprocess_full_hash": "f79b486278f9f0e3c3085bf9677c26adf062f2fb675e453a66ace3b8b1dc8cf7",
+  "provenance": {
+    "stage_C_runs": [
+      "tpool_l1_s42",
+      "tpool_l1_s43",
+      "tpool_l1_s44"
+    ],
+    "rule": "amendement A3 [GEN-A3-1]",
+    "steps": [
+      "tpool_l1_s42 (graine 42) : contrôles {'no_nan': True, 'au': True, 'floor': True}, fin de cycle 112 (cycle 3), statuts A1 {'interp': 'rejeté', 'prior': 'ok'}",
+      "tpool_l1_s43 (graine 43) : contrôles {'no_nan': True, 'au': True, 'floor': True}, fin de cycle 112 (cycle 3), statuts A1 {'interp': 'rejeté', 'prior': 'ok'}",
+      "tpool_l1_s44 (graine 44) : contrôles {'no_nan': True, 'au': True, 'floor': True}, fin de cycle 75 (cycle 2), statuts A1 {'interp': 'rejeté', 'prior': 'ok'}",
+      "Mode interp : statuts ['rejeté', 'rejeté', 'rejeté'], 0 `ok`, nc* définis [0.512, 0.525, 0.46], moyenne 0.499 ⇒ non éligible (0 graine(s) `ok` < 2 ; moyenne de nc* 0.499 > 0.15)",
+      "Mode prior : statuts ['ok', 'ok', 'ok'], 3 `ok`, nc* définis [0.056, 0.067, 0.041], moyenne 0.0547 ⇒ éligible",
+      "Un seul mode éligible : prior.",
+      "E* = médiane de [112, 112, 75] = 112 (dispersion : min 75, max 112)."
+    ]
+  },
+  "protocol": "cycle_end_v1",
+  "amendments": {
+    "A1": "a67f0c30066da705afbd2d79d967d314359ca50a8e410bb327b5ef0799b2845c",
+    "A2": "64b9c784184cda0bc8e5bcab65ce60e4dbeadac9746aaa73d50b18df3d41f51b",
+    "A3": "f3e0896ce8040e5127faf595632e19696b91b591c6374c99db76b3e520267376"
+  },
+  "selection": "fin de cycle de β (cycle_end_v1)",
+  "final_training": {
+    "max_epochs": 150,
+    "stop_at": 112,
+    "schedule": "calendrier de β identique (non étiré)"
+  },
+  "frozen_hash": "c2f78fed87bb3ba21a9e0aa38be1c69fab6fa66a505362d7c812f7af3c266723"
+}
